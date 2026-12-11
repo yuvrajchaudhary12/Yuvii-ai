@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuvi AI — Your AI Assistant</title>
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#172033;--text:#eef2ff;--muted:#9aa7bd;--accent:#7c5cff;--accent2:#21c8c3;--border:rgba(255,255,255,.09)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1d1a46 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+.app{max-width:1100px;height:100vh;min-height:600px;margin:auto;padding:18px;display:grid;grid-template-columns:250px 1fr;gap:16px}
+.sidebar,.main{background:rgba(17,24,39,.88);border:1px solid var(--border);border-radius:22px;backdrop-filter:blur(16px)}
+.sidebar{padding:20px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.5px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;color:white;box-shadow:0 8px 25px #765cff55}
+.tag{color:var(--muted);font-size:12px;margin:5px 0 28px 53px}.new{border:0;border-radius:12px;padding:13px;color:white;background:linear-gradient(100deg,var(--accent),#5a8bff);font-weight:700;cursor:pointer}.side-label{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin:28px 0 12px}.history{font-size:13px;color:#c4cce0;padding:11px;border-radius:10px;background:rgba(255,255,255,.035)}.side-bottom{margin-top:auto;color:var(--muted);font-size:12px;line-height:1.6}.status{display:inline-block;width:7px;height:7px;border-radius:50%;background:#35d49a;margin-right:7px}
+.main{display:flex;flex-direction:column;overflow:hidden}.top{height:72px;padding:0 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}.top-title{font-weight:700}.online{font-size:12px;color:#65e6b5;background:#17382f;padding:7px 11px;border-radius:20px}
+.chat{flex:1;overflow:auto;padding:28px 7%;display:flex;flex-direction:column;gap:20px}.welcome{text-align:center;margin:auto 0}.orb{width:76px;height:76px;margin:0 auto 18px;border-radius:25px;background:linear-gradient(135deg,#795dff,#21c8c3);display:grid;place-items:center;font-size:32px;box-shadow:0 12px 45px #755cff55}.welcome h1{font-size:30px;margin:0 0 9px}.welcome p{color:var(--muted);margin:0 auto 25px;max-width:430px;line-height:1.6}.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:570px;margin:auto}.suggestion{background:var(--panel2);border:1px solid var(--border);border-radius:13px;padding:13px;text-align:left;color:#dce4f7;cursor:pointer;font-size:13px}.suggestion:hover{border-color:#806aff}.message{display:flex;gap:11px;max-width:85%;align-items:flex-start}.message.user{align-self:flex-end;flex-direction:row-reverse}.avatar{flex:0 0 34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:12px;font-weight:800}.user .avatar{background:#29364e}.bubble{padding:13px 16px;border-radius:5px 16px 16px 16px;background:var(--panel2);line-height:1.6;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:#44358b;border-radius:16px 5px 16px 16px}.typing{color:var(--muted);font-size:13px;padding:8px 0}.composer-wrap{padding:15px 7% 20px;border-top:1px solid var(--border)}.composer{display:flex;gap:10px;align-items:center;background:#0c1322;border:1px solid var(--border);border-radius:16px;padding:8px 9px 8px 16px}.composer input{flex:1;background:transparent;border:0;outline:0;color:white;font:inherit;font-size:14px;min-width:0}.composer input::placeholder{color:#71809b}.send{width:42px;height:42px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--accent),#568aff);color:white;font-size:19px;cursor:pointer}.hint{text-align:center;color:#71809b;font-size:11px;margin-top:10px}.clear{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:9px;padding:8px 10px;cursor:pointer}
+@media(max-width:700px){.app{display:block;padding:8px;height:100dvh;min-height:500px}.sidebar{display:none}.main{height:calc(100dvh - 16px);border-radius:17px}.chat{padding:22px 16px}.composer-wrap{padding:12px}.top{padding:0 15px}.welcome h1{font-size:26px}.suggestions{grid-template-columns:1fr}.message{max-width:95%}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">Y</div>Yuvi AI</div>
+    <div class="tag">YOUR SMART AI COMPANION</div>
+    <button class="new" id="newChat">＋ &nbsp; New chat</button>
+    <div class="side-label">RECENT</div>
+    <div class="history">✦ &nbsp; Welcome to Yuvi AI</div>
+    <div class="side-bottom"><span class="status"></span>Ready to chat<br><br>Made with ✦ by Yuvi</div>
+  </aside>
+  <main class="main">
+    <header class="top"><div class="top-title">Yuvi AI <span style="color:var(--muted);font-weight:400">/ Assistant</span></div><div style="display:flex;gap:10px;align-items:center"><span class="online">● Online</span><button class="clear" id="clearChat">Clear</button></div></header>
+    <section class="chat" id="chat">
+      <div class="welcome" id="welcome">
+        <div class="orb">✦</div><h1>Hey, I'm Yuvi AI</h1>
+        <p>Your friendly AI assistant. Ask me a question, get an idea, or explore something new.</p>
+        <div class="suggestions">
+          <button class="suggestion">💡 Give me a creative website idea</button>
+          <button class="suggestion">💻 Explain HTML in simple words</button>
+          <button class="suggestion">📚 Help me make a study timetable</button>
+          <button class="suggestion">🚀 Suggest a beginner coding project</button>
+        </div>
+      </div>
+    </section>
+    <div class="composer-wrap">
+      <form class="composer" id="form"><input id="prompt" autocomplete="off" placeholder="Message Yuvi AI..." aria-label="Message Yuvi AI"><button class="send" aria-label="Send">➤</button></form>
+      <div class="hint">Yuvi AI can make mistakes. Check important information.</div>
+    </div>
+  </main>
+</div>
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('prompt'), welcome=document.getElementById('welcome');
+function addMessage(text,who){if(welcome)welcome.remove();const row=document.createElement('div');row.className='message '+who;const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=who==='user'?'Y':'✦';const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;row.append(avatar,bubble);chat.append(row);chat.scrollTop=chat.scrollHeight;return row}
+function replyFor(q){const s=q.toLowerCase();
+ if(/hello|hi|hey|namaste/.test(s))return "Hey! 👋 I'm Yuvi AI. What would you like to explore today?";
+ if(/html/.test(s))return "HTML stands for HyperText Markup Language. It gives a webpage its structure using elements such as headings, paragraphs, images and links. CSS styles it, and JavaScript adds interactivity.";
+ if(/css/.test(s))return "CSS stands for Cascading Style Sheets. It controls how a webpage looks — colours, fonts, spacing, layouts, animations and how it adapts to mobile screens.";
+ if(/javascript| js /.test(' '+s+' '))return "JavaScript makes websites interactive. You can use it for buttons, forms, menus, calculators, chat interfaces and much more.";
+ if(/timetable|study/.test(s))return "Here's a simple study routine: 1) 30 minutes revise yesterday's topic. 2) 45 minutes learn a new concept. 3) Take a 10-minute break. 4) Practise questions for 40 minutes. 5) Spend 15 minutes reviewing mistakes. Adjust the timings to your day.";
+ if(/website|project|idea/.test(s))return "Try building a Student Hub: a dashboard with class notes, an MCQ quiz, a timetable, assignment reminders and a progress tracker. Start with HTML and CSS, then add JavaScript and save data with a backend.";
+ if(/python/.test(s))return "Python is a beginner-friendly programming language. Start with print(), variables, input(), if/else, loops, lists and functions. Practise each topic with a tiny project.";
+ if(/who are you|your name/.test(s))return "I'm Yuvi AI — a simple chatbot demo created for your website project. ✨";
+ return "That's an interesting question! I'm currently running in demo mode, so my replies are limited. To make me answer any question like a real AI, connect an AI model through a secure backend API. Never put a private API key directly in this HTML file.";
+}
+function send(text){const q=(text||input.value).trim();if(!q)return;addMessage(q,'user');input.value='';const typing=addMessage('Yuvi AI is thinking…','bot');setTimeout(()=>{typing.remove();addMessage(replyFor(q),'bot')},650)}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();send()});
+document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>send(b.textContent.replace(/^.{2}\s/,'').trim())));
+function reset(){chat.innerHTML='';const w=document.createElement('div');w.className='welcome';w.innerHTML='<div class="orb">✦</div><h1>Welcome back!</h1><p>What would you like to ask Yuvi AI?</p>';chat.append(w);input.focus()}
+document.getElementById('newChat').addEventListener('click',reset);document.getElementById('clearChat').addEventListener('click',reset);
+</script>
+</body>
+</html>
